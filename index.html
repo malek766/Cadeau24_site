@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#102a23">
+<meta name="description" content="Cadeau 24 — crée ton arbre et partage 24 surprises pour le Nouvel An.">
+<title>Cadeau 24 — Une surprise à minuit</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0b211b;--panel:#14382e;--panel2:#1a4437;--cream:#fff8eb;--gold:#e7c77f;--gold2:#b88948;--muted:#c0d0c4;--line:#ffffff20;--pink:#e9b9b4}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;min-height:100vh;color:var(--cream);font-family:"DM Sans",system-ui,sans-serif;background:radial-gradient(ellipse at 50% -10%,#356b50 0,#173e31 32%,#0b211b 72%);overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.22;background-image:radial-gradient(#fff 1px,transparent 1px);background-size:54px 54px;mask-image:linear-gradient(to bottom,#000,transparent 75%)}
+header{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;padding:18px clamp(16px,5vw,68px);border-bottom:1px solid var(--line);backdrop-filter:blur(12px)}
+.brand{font-family:"Playfair Display",serif;letter-spacing:4px;color:var(--gold);font-size:21px;font-weight:700}.brand span{color:#fff3d3}
+select,button,input,textarea{font:inherit}select{background:#102e25;color:var(--cream);border:1px solid #ffffff3b;border-radius:12px;padding:10px 13px}
+main{width:min(1060px,100%);margin:auto;padding:45px 18px 72px;text-align:center;position:relative;z-index:1}
+.kicker{font-size:11px;letter-spacing:4px;color:var(--gold);font-weight:700;text-transform:uppercase}
+h1,h2,h3{font-family:"Playfair Display",Georgia,serif}h1{font-size:clamp(42px,8vw,78px);line-height:1.04;font-weight:500;margin:15px 0 14px;letter-spacing:-1.5px}
+.sub{max-width:640px;margin:0 auto;color:#d7e5d9;line-height:1.75;font-size:15px}
+.hero{position:relative;max-width:590px;margin:25px auto 0;height:300px;display:grid;place-items:center}
+.tree{font-size:clamp(180px,34vw,255px);line-height:1;filter:drop-shadow(0 22px 24px #020e0a99);animation:sway 5s ease-in-out infinite;transform-origin:50% 90%}
+.star{position:absolute;top:3px;font-size:43px;color:#ffe4a1;text-shadow:0 0 10px #ffe4a1,0 0 30px #f8d47d;animation:twinkle 2.2s ease-in-out infinite}
+.orb{position:absolute;width:9px;height:9px;border-radius:50%;background:#f8d58c;box-shadow:0 0 12px #f8d58c}.o1{top:90px;left:25%}.o2{top:145px;right:26%;background:#e8a9a2;box-shadow:0 0 12px #e8a9a2}.o3{top:195px;left:34%}
+@keyframes sway{0%,100%{transform:rotate(-1deg)}50%{transform:rotate(1deg)}}@keyframes twinkle{50%{transform:scale(1.18);opacity:.75}}
+.gift-section{max-width:760px;margin:-4px auto 0}.gift-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 0 14px;color:#f8e9c7;font-size:13px}.gift-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
+.gift{aspect-ratio:1/1;border:1px solid #f5dda766;border-radius:16px;background:linear-gradient(145deg,#d9b66f,#966a37);box-shadow:inset 0 1px #fff8,0 9px 18px #020e0a66;cursor:pointer;position:relative;display:grid;place-items:center;font-size:clamp(22px,4vw,32px);transition:transform .22s,filter .22s,box-shadow .22s;overflow:hidden}
+.gift:before{content:"";position:absolute;inset:0 auto 0 43%;width:14%;background:#fff0c47c}.gift:after{content:"";position:absolute;top:0;left:0;right:0;height:14%;background:#fff0c47c}
+.gift:hover:not(:disabled){transform:translateY(-5px) rotate(-2deg);filter:brightness(1.12);box-shadow:0 15px 24px #020e0a77}.gift:disabled{cursor:not-allowed;opacity:.75}.gift.opened{background:linear-gradient(145deg,#315b48,#193c30);border-color:#e7c77f99}.gift.opened:before,.gift.opened:after{display:none}
+.gift .num{position:absolute;bottom:5px;right:8px;font-size:10px;color:#fff9;font-weight:700}
+.count-wrap{margin:26px auto 0}.count{font-family:"Playfair Display",serif;color:var(--gold);font-size:clamp(28px,6vw,43px);font-variant-numeric:tabular-nums;letter-spacing:2px}.timer-label{font-size:12px;color:#c5d5c9;margin-top:3px}
+.panel{max-width:680px;margin:26px auto 0;padding:24px;text-align:left;color:#21382e;background:linear-gradient(145deg,#fffaf0,#f2ead9);border-radius:22px;box-shadow:0 22px 60px #020e0a55;border:1px solid #fff9}
+.panel h2{font-size:28px;font-weight:600;margin:0 0 8px;color:#1c3b2e}.panel p{line-height:1.6}.panel label{display:block;font-size:12px;font-weight:700;color:#56675a;margin:13px 0 6px}
+input,textarea{width:100%;border:1px solid #d6ddcf;border-radius:12px;padding:13px;background:#fff;color:#20382e;outline:none}input:focus,textarea:focus{border-color:#b88948;box-shadow:0 0 0 3px #b8894820}textarea{min-height:94px;resize:vertical}
+.actions{display:flex;gap:10px;margin-top:14px}.btn{border:0;border-radius:12px;padding:13px 17px;background:#173c30;color:#fff;font-weight:700;cursor:pointer;transition:transform .18s,filter .18s}.btn:hover{transform:translateY(-2px);filter:brightness(1.1)}.btn.gold{background:linear-gradient(135deg,#d9b66f,#a7793e);color:#182d23}.btn:disabled{opacity:.5;cursor:not-allowed;transform:none}
+.share{display:none;word-break:break-all;background:#e8eee5;color:#355344;padding:12px;border-radius:11px;font-size:12px;margin-top:12px}
+.small{font-size:11px;color:#68776c;line-height:1.6}.status{min-height:24px;color:var(--gold);font-size:13px;margin:14px 0}
+.pill{display:inline-flex;align-items:center;gap:7px;border:1px solid #ffffff29;background:#ffffff0b;padding:7px 11px;border-radius:30px;font-size:11px;color:#e5e9dd;margin-top:16px}.dot{width:7px;height:7px;border-radius:50%;background:#9cd5a5}
+footer{padding:24px;text-align:center;color:#aebfb2;font-size:11px;border-top:1px solid var(--line)}
+.modal{position:fixed;inset:0;background:#061711d9;backdrop-filter:blur(8px);display:none;place-items:center;padding:18px;z-index:10}.modal.open{display:grid;animation:fade .2s}.modalbox{max-width:440px;width:100%;background:#fff8eb;color:#21382e;border-radius:23px;padding:28px;text-align:center;box-shadow:0 25px 80px #0008;animation:pop .25s}.modalbox .emoji{font-size:50px}.modalbox h3{font-size:30px;margin:8px 0}.modalbox p{line-height:1.7;white-space:pre-wrap;overflow-wrap:anywhere}.modalbox .btn{margin-top:12px;min-width:120px}
+@keyframes fade{from{opacity:0}to{opacity:1}}@keyframes pop{from{transform:translateY(12px) scale(.96);opacity:0}to{transform:none;opacity:1}}
+[dir=rtl] .panel{text-align:right}[dir=rtl] .gift .num{right:auto;left:8px}
+@media(max-width:600px){header{padding:14px 16px}.brand{font-size:18px;letter-spacing:3px}main{padding:34px 15px 55px}.hero{height:250px}.gift-grid{grid-template-columns:repeat(4,1fr);gap:9px}.gift{border-radius:13px}.panel{padding:19px;border-radius:18px}.actions{flex-direction:column}.gift-heading{font-size:12px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;scroll-behavior:auto!important;transition:none!important}}
+
+/* Multi-page navigation */
+.topnav{display:flex;gap:8px;align-items:center}
+.navbtn{border:1px solid #ffffff35;background:#ffffff0b;color:var(--cream);padding:9px 13px;border-radius:999px;cursor:pointer;font-size:13px}
+.navbtn.active{background:var(--gold);color:#172e24;border-color:var(--gold);font-weight:700}
+.view{display:none;animation:fade .2s ease}.view.active{display:block}
+.view h1{margin-top:16px}
+.hero.compact{height:185px;margin:12px auto 0}.hero.compact .tree{font-size:155px}
+.center-panel{text-align:center}
+.textback{border:0;background:transparent;color:#315b48;text-decoration:underline;padding:12px;cursor:pointer}
+@media(max-width:680px){header{flex-wrap:wrap;gap:10px}.topnav{order:3;width:100%;justify-content:center}.navbtn{font-size:12px;padding:8px 10px}header select{margin-left:auto}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">CADEAU <span>24</span></div>
+  <nav class="topnav" aria-label="Navigation">
+    <button class="navbtn active" data-view="home" id="navHome">Accueil</button>
+    <button class="navbtn" data-view="tree" id="navTree">Mon arbre</button>
+    <button class="navbtn" data-view="send" id="navSend">Déposer un cadeau</button>
+  </nav>
+  <select id="lang" aria-label="Language"><option value="fr">Français</option><option value="ar">العربية</option><option value="pt">Português</option></select>
+</header>
+<main>
+<section class="view active" id="view-home">
+  <div class="kicker" id="kicker">LA MAGIE DU NOUVEL AN</div>
+  <h1 id="headline">24 cadeaux.<br>Une nuit magique.</h1>
+  <p class="sub" id="intro">Crée ton arbre, partage ton lien et laisse tes proches déposer de petites surprises. Les cadeaux s’ouvrent le 31 décembre à minuit.</p>
+  <div class="hero"><span class="star">✦</span><span class="orb o1"></span><span class="orb o2"></span><span class="orb o3"></span><div class="tree">🎄</div></div>
+  <section class="panel" id="createPanel">
+    <h2 id="createTitle">Crée ton arbre</h2><p class="small" id="createDesc">Choisis ton prénom, puis partage ton lien avec tes proches.</p>
+    <label id="nameLabel" for="owner">Ton prénom</label><input id="owner" maxlength="32" autocomplete="given-name" placeholder="Ex. Lina">
+    <div class="actions"><button class="btn" id="createBtn">Créer mon arbre</button><button class="btn gold" id="copyBtn" disabled>Copier mon lien</button></div>
+    <div id="share" class="share"></div>
+    <p class="small" id="note">Connexion à Supabase active.</p>
+  </section>
+</section>
+<section class="view" id="view-tree">
+  <div class="kicker">TON ESPACE CADEAU 24</div>
+  <h1 id="treeHeadline">Ton arbre de surprises 🎄</h1>
+  <p class="sub" id="treeIntro">Tes proches peuvent déposer leurs surprises grâce à ton lien.</p>
+  <div class="hero compact"><div class="tree">🎄</div></div>
+  <section class="gift-section">
+    <div class="gift-heading"><span id="giftHint">Tes 24 surprises t’attendent</span><span id="giftProgress">0 / 24</span></div>
+    <div class="gift-grid" id="giftGrid" aria-label="24 cadeaux"></div>
+  </section>
+  <div class="count-wrap"><div class="count" id="countdown">--:--:--:--</div><div class="timer-label" id="timerlabel">Jusqu’à l’ouverture — 31 décembre 2026, 00:00</div></div>
+  <div class="panel center-panel">
+    <h2>Partage la magie</h2><p class="small">Envoie ton lien à tes proches pour recevoir jusqu’à 24 surprises.</p>
+    <div class="actions"><button class="btn" id="treeShareBtn">Copier / partager le lien</button><button class="btn gold" id="goSendBtn">Déposer une surprise</button></div>
+  </div>
+</section>
+<section class="view" id="view-send">
+  <div class="kicker">UNE ATTENTION POUR QUELQU’UN</div>
+  <h1 id="sendPageHeadline">Déposer une surprise</h1>
+  <p class="sub" id="sendPageIntro">Laisse un message à la personne qui a créé cet arbre.</p>
+  <section class="panel" id="sendPanel">
+    <h2 id="sendTitle">Déposer une surprise</h2><p class="small" id="sendDesc">Tu as reçu un lien ? Laisse un message à la personne qui a créé cet arbre.</p>
+    <label id="senderLabel" for="sender">Ton prénom</label><input id="sender" maxlength="32" autocomplete="given-name" placeholder="Ton prénom">
+    <label id="messageLabel" for="message">Ton message</label><textarea id="message" maxlength="500" placeholder="Écris un joli message…"></textarea>
+    <button class="btn" id="sendBtn" style="margin-top:12px;width:100%">Déposer mon cadeau</button>
+    <p class="small" id="privacy">Les cadeaux restent cachés jusqu’au moment de l’ouverture. Merci de rester respectueux.</p>
+    <button class="textback" id="backTreeBtn">← Retour à mon arbre</button>
+  </section>
+</section>
+<div class="status" id="status" role="status" aria-live="polite"></div>
+<div class="pill"><span class="dot"></span><span id="modeLabel">Connexion Supabase</span></div>
+</main>
+<footer>CADEAU 24 · <span id="footerText">Une petite surprise peut illuminer le Nouvel An.</span></footer>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modalbox"><div class="emoji" id="modalEmoji">🎁</div><h3 id="modalTitle">Ton cadeau</h3><p id="modalText"></p><button class="btn" id="closeModal">Fermer</button></div></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+/* Optional hosted database: paste your public Supabase URL and anon key below.
+   Never put a service_role key in this file. */
+const SUPABASE_URL = "https://xkcgobojxaxvaaywhbui.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_0lDnAQlUFqSRNdjT_9OnEA_8_Rbpxpu";
+const translations={
+fr:{kicker:"LA MAGIE DU NOUVEL AN",headline:"24 cadeaux.<br>Une nuit magique.",intro:"Crée ton arbre, partage ton lien et laisse tes proches déposer de petites surprises. Les cadeaux s’ouvrent le 31 décembre à minuit.",timer:"Jusqu’à l’ouverture — 31 décembre 2026, 00:00",create:"Crée ton arbre",createDesc:"Choisis ton prénom, puis partage ton lien avec tes proches.",name:"Ton prénom",createBtn:"Créer mon arbre",copy:"Copier mon lien",send:"Déposer une surprise",sendDesc:"Tu as reçu un lien ? Laisse un message à la personne qui a créé cet arbre.",sender:"Ton prénom",message:"Ton message",sendBtn:"Déposer mon cadeau",privacy:"Les cadeaux restent cachés jusqu’au moment de l’ouverture. Merci de rester respectueux.",note:"Connexion à Supabase : les arbres et les cadeaux sont partagés entre appareils.",placeholder:"Écris un joli message…",need:"Ajoute ton prénom et un message.",created:"Ton arbre est prêt ! Partage ton lien.",saved:"Ton cadeau a été déposé !",locked:"Les cadeaux seront révélés le 31 décembre 2026 à 00:00.",empty:"Ce cadeau est encore vide.",gift:"Ton cadeau",close:"Fermer",owner:"Arbre de ",hint:"Tes 24 surprises t’attendent",progress:"cadeaux déposés",mode:"Mode aperçu activé",footer:"Une petite surprise peut illuminer le Nouvel An.",noTree:"Ouvre d’abord le lien d’un arbre ou crée ton arbre.",opened:"Les cadeaux sont maintenant ouverts !",limit:"Cet arbre a déjà reçu 24 cadeaux.",remote:"Connexion à la base de données active",local:"Mode aperçu activé",sendFail:"Impossible d’envoyer le cadeau. Réessaie.",shareFail:"Copie ce lien manuellement : "},
+ar:{kicker:"سحر ليلة رأس السنة",headline:"24 هدية.<br>ليلة ساحرة.",intro:"أنشئ شجرتك وشارك رابطك ودع أحبابك يتركون لك مفاجآت صغيرة. تُفتح الهدايا يوم 31 ديسمبر على الساعة منتصف الليل.",timer:"حتى فتح الهدايا — 31 ديسمبر 2026، 00:00",create:"أنشئ شجرتك",createDesc:"اختر اسمك ثم شارك الرابط مع أحبابك.",name:"اسمك",createBtn:"إنشاء شجرتي",copy:"انسخ الرابط",send:"اترك مفاجأة",sendDesc:"هل وصلك رابط؟ اترك رسالة لصاحب هذه الشجرة.",sender:"اسمك",message:"رسالتك",sendBtn:"إرسال هديتي",privacy:"تبقى الهدايا مخفية حتى موعد فتحها. الرجاء احترام الآخرين.",note:"الاتصال بقاعدة البيانات يتيح مشاركة الأشجار والهدايا بين الأجهزة.",placeholder:"اكتب رسالة جميلة…",need:"أدخل اسمك ورسالتك.",created:"شجرتك جاهزة! شارك الرابط.",saved:"تم إرسال هديتك!",locked:"ستُكشف الهدايا يوم 31 ديسمبر 2026 على الساعة 00:00.",empty:"هذه الهدية ما زالت فارغة.",gift:"هديتك",close:"إغلاق",owner:"شجرة ",hint:"هداياك الـ24 بانتظارك",progress:"هدية مرسلة",mode:"وضع المعاينة مفعّل",footer:"هدية صغيرة قد تنير ليلة رأس السنة.",noTree:"افتح رابط شجرة أو أنشئ شجرتك أولاً.",opened:"حان وقت فتح الهدايا!",limit:"استقبلت هذه الشجرة 24 هدية بالفعل.",remote:"الاتصال بقاعدة البيانات نشط",local:"وضع المعاينة مفعّل",sendFail:"تعذر إرسال الهدية. حاول مجدداً.",shareFail:"انسخ هذا الرابط يدوياً: "},
+pt:{kicker:"A MAGIA DO ANO NOVO",headline:"24 presentes.<br>Uma noite mágica.",intro:"Cria a tua árvore, partilha o teu link e deixa as pessoas especiais oferecerem pequenas surpresas. Os presentes abrem a 31 de dezembro à meia-noite.",timer:"Até à abertura — 31 de dezembro de 2026, 00:00",create:"Cria a tua árvore",createDesc:"Escolhe o teu nome e partilha o link com as pessoas especiais.",name:"O teu nome",createBtn:"Criar a minha árvore",copy:"Copiar o meu link",send:"Deixar uma surpresa",sendDesc:"Recebeste um link? Deixa uma mensagem à pessoa que criou esta árvore.",sender:"O teu nome",message:"A tua mensagem",sendBtn:"Enviar o meu presente",privacy:"Os presentes ficam escondidos até à hora de abertura. Sê respeitoso.",note:"Modo de pré-visualização: os dados ficam neste dispositivo. Para sincronizar entre telemóveis, configura o Supabase seguindo o guia.",placeholder:"Escreve uma mensagem bonita…",need:"Preenche o teu nome e a mensagem.",created:"A tua árvore está pronta! Partilha o link.",saved:"O teu presente foi enviado!",locked:"Os presentes serão revelados a 31 de dezembro de 2026 às 00:00.",empty:"Este presente ainda está vazio.",gift:"O teu presente",close:"Fechar",owner:"Árvore de ",hint:"As tuas 24 surpresas esperam por ti",progress:"presentes enviados",mode:"Modo de pré-visualização ativo",footer:"Uma pequena surpresa pode iluminar o Ano Novo.",noTree:"Abre primeiro o link de uma árvore ou cria a tua.",opened:"Chegou a hora de abrir os presentes!",limit:"Esta árvore já recebeu 24 presentes.",remote:"Base de dados ligada",local:"Modo de pré-visualização ativo",sendFail:"Não foi possível enviar. Tenta novamente.",shareFail:"Copia este link manualmente: "}
+};
+let lang="fr", treeId=location.hash.slice(1), data=null, supabase=null, remote=false;
+const $=id=>document.getElementById(id), tr=key=>translations[lang][key];
+const deadline=()=>new Date(2026,11,31,0,0,0,0);
+function isOpen(){return Date.now()>=deadline().getTime()}
+function applyLang(){
+ const x=translations[lang];document.documentElement.lang=lang;document.documentElement.dir=lang==="ar"?"rtl":"ltr";
+ const map={kicker:"kicker",headline:"headline",intro:"intro",timerlabel:"timer",createTitle:"create",createDesc:"createDesc",nameLabel:"name",createBtn:"createBtn",copyBtn:"copy",sendTitle:"send",sendDesc:"sendDesc",senderLabel:"sender",messageLabel:"message",sendBtn:"sendBtn",privacy:"privacy",note:"note",closeModal:"close",modalTitle:"gift",giftHint:"hint",footerText:"footer"};
+ Object.entries(map).forEach(([id,k])=>$(id).innerHTML=x[k]);$("navHome").textContent=lang==="ar"?"الرئيسية":lang==="pt"?"Início":"Accueil";$("navTree").textContent=lang==="ar"?"شجرتي":lang==="pt"?"A minha árvore":"Mon arbre";$("navSend").textContent=lang==="ar"?"إرسال هدية":lang==="pt"?"Enviar presente":"Déposer un cadeau";$("message").placeholder=x.placeholder;$("owner").placeholder=lang==="ar"?"مثال: ليلى":"Ex. Lina";$("sender").placeholder=x.sender;renderGifts();
+}
+function updateTimer(){
+ let ms=deadline()-new Date();
+ if(ms<=0){$("countdown").textContent="00:00:00:00";$("timerlabel").textContent=tr("opened");return}
+ let d=Math.floor(ms/86400000),h=Math.floor(ms%86400000/3600000),m=Math.floor(ms%3600000/60000),s=Math.floor(ms%60000/1000);
+ $("countdown").textContent=[d,h,m,s].map(n=>String(n).padStart(2,"0")).join(":");
+}
+function setStatus(s){$("status").textContent=s}
+function giftCount(){return data?.gifts?.length||0}
+function renderGifts(){
+ const grid=$("giftGrid");if(!grid)return;grid.innerHTML="";
+ for(let i=0;i<24;i++){
+  const gift=data?.gifts?.[i],opened=isOpen()&&!!gift;
+  const b=document.createElement("button");b.className="gift"+(opened?" opened":"");b.type="button";b.setAttribute("aria-label",`${tr("gift")} ${i+1}`);
+  b.innerHTML=`<span>${opened?"✨":"🎁"}</span><span class="num">${String(i+1).padStart(2,"0")}</span>`;
+  b.onclick=()=>openGift(i);grid.appendChild(b);
+ }
+ $("giftProgress").textContent=`${giftCount()} / 24`;
+}
+function localKey(id){return "c24_"+id}
+function loadLocal(){try{return JSON.parse(localStorage.getItem(localKey(treeId))||"null")}catch{return null}}
+function saveLocal(){if(data&&treeId)localStorage.setItem(localKey(treeId),JSON.stringify(data))}
+function refreshTree(){
+ if(!data)return;
+ $("owner").value=data.owner||"";$("createBtn").disabled=true;$("copyBtn").disabled=false;$("share").style.display="block";$("share").textContent=location.href;
+ $("headline").innerHTML=tr("owner")+escapeHTML(data.owner||"");
+ renderGifts();
+}
+function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+async function loadRemote(){
+ if(!remote||!treeId)return false;
+ const {data:tree,error}=await supabase.from("trees").select("id,owner").eq("id",treeId).maybeSingle();
+ if(error||!tree)return false;
+ const {data:gifts,error:gerr}=await supabase.from("gifts").select("slot,sender,message,created_at").eq("tree_id",treeId).order("slot");
+ // Before the opening date, RLS intentionally blocks reading gifts.
+ // Keep the tree visible and show an empty gift list until access is allowed.
+ if(gerr && !String(gerr.message||"").toLowerCase().includes("permission")) return false;
+ data={owner:tree.owner,gifts:(gifts||[]).map(g=>({slot:g.slot,sender:g.sender,message:g.message}))};return true;
+}
+
+function showView(name){
+ document.querySelectorAll(".view").forEach(v=>v.classList.toggle("active",v.id==="view-"+name));
+ document.querySelectorAll(".navbtn").forEach(b=>b.classList.toggle("active",b.dataset.view===name));
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+document.querySelectorAll(".navbtn").forEach(b=>b.addEventListener("click",()=>showView(b.dataset.view)));
+$("goSendBtn").onclick=()=>showView("send");
+$("backTreeBtn").onclick=()=>showView("tree");
+$("treeShareBtn").onclick=()=>$("copyBtn").click();
+
+async function init(){
+ if(window.supabase&&SUPABASE_URL&&SUPABASE_ANON_KEY){supabase=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);remote=true}
+ if(treeId){if(!(await loadRemote()))data=loadLocal();if(data){refreshTree();showView("tree")}else{showView("home");setStatus(tr("noTree"))}}else{showView("home")}
+ $("modeLabel").textContent=remote?tr("remote"):tr("local");
+}
+$("lang").onchange=e=>{lang=e.target.value;applyLang();updateTimer();$("timerlabel").textContent=isOpen()?tr("opened"):tr("timer")};
+$("createBtn").onclick=async()=>{
+ const name=$("owner").value.trim();if(!name){setStatus(tr("need"));return}
+ if(remote){
+  const id=crypto.randomUUID().replace(/-/g,"").slice(0,12);
+  const {error}=await supabase.from("trees").insert({id,owner:name});
+  if(error){setStatus("Erreur de création : "+error.message);return}
+  treeId=id;data={owner:name,gifts:[]};
+ }else{treeId=Math.random().toString(36).slice(2,10);data={owner:name,gifts:[]};saveLocal()}
+ history.replaceState(null,"",location.pathname+location.search+"#"+treeId);refreshTree();showView("tree");setStatus(tr("created"));
+};
+$("copyBtn").onclick=async()=>{
+ const url=location.href;
+ try{if(navigator.share){await navigator.share({title:"Cadeau 24",text:"Viens déposer une surprise sur mon arbre !",url})}else{await navigator.clipboard.writeText(url);setStatus("✓ "+url)}}catch{setStatus(tr("shareFail")+url)}
+};
+$("sendBtn").onclick=async()=>{
+ const sender=$("sender").value.trim(),message=$("message").value.trim();
+ if(!sender||!message){setStatus(tr("need"));return}if(!treeId||!data){setStatus(tr("noTree"));return}
+ if(giftCount()>=24){setStatus(tr("limit"));return}
+ const slot=Array.from({length:24},(_,i)=>i+1).find(n=>!data.gifts.some(g=>g.slot===n));
+ if(remote){
+  const {data:assignedSlot,error}=await supabase.rpc("submit_gift",{p_tree_id:treeId,p_sender:sender,p_message:message});
+  if(error){setStatus(tr("sendFail"));return}
+  if(data){data.gifts.push({slot:assignedSlot,sender,message})}
+
+ }else{data.gifts.push({slot,sender,message});saveLocal()}
+ $("sender").value="";$("message").value="";renderGifts();setStatus(tr("saved"));
+};
+async function openGift(i){
+ if(!isOpen()){setStatus(tr("locked"));return}
+ if(remote){await loadRemote()}
+ const g=data?.gifts?.find(x=>(x.slot||0)===i+1)||data?.gifts?.[i];
+ $("modalEmoji").textContent=g?"✨":"🎁";$("modalTitle").textContent=tr("gift")+" "+(i+1);
+ $("modalText").textContent=g?`${g.sender}: ${g.message}`:tr("empty");$("modal").classList.add("open");
+}
+$("closeModal").onclick=()=>$("modal").classList.remove("open");
+$("modal").onclick=e=>{if(e.target===$("modal"))$("modal").classList.remove("open")};
+document.addEventListener("keydown",e=>{if(e.key==="Escape")$("modal").classList.remove("open")});
+applyLang();updateTimer();setInterval(updateTimer,1000);init();
+</script>
+</body></html>
